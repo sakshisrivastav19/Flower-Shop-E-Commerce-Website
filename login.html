@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Blooma – Login / Register</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <style>
+      :root {
+        --sky: #dff0f8;
+        --sky-deep: #b8dcf0;
+        --sky-light: #f0f8fd;
+        --rose: #e8637a;
+        --rose-dark: #c94b62;
+        --rose-light: #fde8ec;
+        --blush: #f9d4dc;
+        --mint: #a8d8b0;
+        --gold: #f2c063;
+        --text: #2c2c3a;
+        --text-muted: #7a7a9a;
+        --white: #ffffff;
+        --radius: 18px;
+        --radius-sm: 10px;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "DM Sans", sans-serif;
+        background: var(--sky-light);
+        color: var(--text);
+        min-height: 100vh;
+        display: flex;
+        align-items: stretch;
+        overflow-x: hidden;
+      }
+
+      /* ── LEFT PANEL ── */
+      .left-panel {
+        flex: 1;
+        background: linear-gradient(
+          145deg,
+          #fde8ec 0%,
+          #f9d4dc 40%,
+          #dff0f8 100%
+        );
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 3rem 2rem;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .left-panel::before {
+        content: "";
+        position: absolute;
+        width: 500px;
+        height: 500px;
+        background: radial-gradient(
+          circle,
+          rgba(232, 99, 122, 0.15) 0%,
+          transparent 70%
+        );
+        top: -100px;
+        left: -100px;
+        border-radius: 50%;
+        animation: float1 8s ease-in-out infinite;
+      }
+      .left-panel::after {
+        content: "";
+        position: absolute;
+        width: 350px;
+        height: 350px;
+        background: radial-gradient(
+          circle,
+          rgba(168, 216, 176, 0.2) 0%,
+          transparent 70%
+        );
+        bottom: -80px;
+        right: -60px;
+        border-radius: 50%;
+        animation: float2 10s ease-in-out infinite;
+      }
+
+      @keyframes float1 {
+        0%,
+        100% {
+          transform: translate(0, 0);
+        }
+        50% {
+          transform: translate(30px, 20px);
+        }
+      }
+      @keyframes float2 {
+        0%,
+        100% {
+          transform: translate(0, 0);
+        }
+        50% {
+          transform: translate(-20px, -30px);
+        }
+      }
+
+      .brand-area {
+        position: relative;
+        z-index: 1;
+        text-align: center;
+        margin-bottom: 3rem;
+      }
+      .brand-logo {
+        font-family: "Playfair Display", serif;
+        font-size: 2.8rem;
+        font-weight: 700;
+        color: var(--rose);
+        letter-spacing: -1px;
+        display: block;
+        margin-bottom: 0.5rem;
+      }
+      .brand-tagline {
+        font-size: 1rem;
+        color: var(--text-muted);
+        font-weight: 300;
+      }
+
+      .flowers-display {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        grid-template-columns: repeat(2, 140px);
+        gap: 1rem;
+      }
+      .flower-frame {
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 8px 32px rgba(100, 130, 180, 0.18);
+        aspect-ratio: 1;
+        transition: transform 0.4s ease;
+      }
+      .flower-frame:hover {
+        transform: scale(1.05) rotate(-1deg);
+      }
+      .flower-frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .flower-frame:nth-child(1) {
+        transform: rotate(-3deg);
+      }
+      .flower-frame:nth-child(2) {
+        transform: rotate(2deg) translateY(12px);
+      }
+      .flower-frame:nth-child(3) {
+        transform: rotate(2deg) translateY(-8px);
+      }
+      .flower-frame:nth-child(4) {
+        transform: rotate(-2deg);
+      }
+
+      .left-caption {
+        position: relative;
+        z-index: 1;
+        margin-top: 2.5rem;
+        text-align: center;
+      }
+      .left-caption h2 {
+        font-family: "Playfair Display", serif;
+        font-size: 1.5rem;
+        color: var(--text);
+        margin-bottom: 0.4rem;
+      }
+      .left-caption p {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        line-height: 1.6;
+      }
+
+      /* ── RIGHT PANEL ── */
+      .right-panel {
+        width: 480px;
+        background: var(--white);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 3rem 3rem;
+        box-shadow: -8px 0 48px rgba(100, 130, 180, 0.08);
+        position: relative;
+      }
+
+      .auth-box {
+        width: 100%;
+        max-width: 380px;
+      }
+
+      /* Tabs */
+      .auth-tabs {
+        display: flex;
+        background: var(--sky-light);
+        border-radius: 14px;
+        padding: 4px;
+        margin-bottom: 2rem;
+      }
+      .auth-tab {
+        flex: 1;
+        padding: 0.65rem 1rem;
+        border: none;
+        background: transparent;
+        border-radius: 10px;
+        font-family: "DM Sans", sans-serif;
+        font-size: 0.95rem;
+        font-weight: 500;
+        color: var(--text-muted);
+        cursor: pointer;
+        transition: all 0.25s ease;
+      }
+      .auth-tab.active {
+        background: var(--white);
+        color: var(--rose);
+        box-shadow: 0 2px 12px rgba(100, 130, 180, 0.12);
+      }
+
+      /* Heading */
+      .auth-heading {
+        margin-bottom: 1.5rem;
+      }
+      .auth-heading h1 {
+        font-family: "Playfair Display", serif;
+        font-size: 1.8rem;
+        color: var(--text);
+        font-weight: 700;
+        margin-bottom: 0.3rem;
+      }
+      .auth-heading p {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+      }
+
+      /* Forms */
+      .auth-form {
+        display: none;
+        flex-direction: column;
+        gap: 0.9rem;
+      }
+      .auth-form.active {
+        display: flex;
+      }
+
+      .form-group {
+        position: relative;
+      }
+      .form-group label {
+        display: block;
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--text-muted);
+        margin-bottom: 0.35rem;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+      }
+      .input-wrap {
+        position: relative;
+      }
+      .input-wrap i {
+        position: absolute;
+        left: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        pointer-events: none;
+        transition: color 0.2s;
+      }
+      .input-wrap input {
+        width: 100%;
+        padding: 0.75rem 0.75rem 0.75rem 2.6rem;
+        border: 2px solid var(--sky-deep);
+        border-radius: var(--radius-sm);
+        font-family: "DM Sans", sans-serif;
+        font-size: 0.95rem;
+        color: var(--text);
+        background: var(--sky-light);
+        outline: none;
+        transition: all 0.25s ease;
+      }
+      .input-wrap input:focus {
+        border-color: var(--rose);
+        background: var(--white);
+        box-shadow: 0 0 0 4px rgba(232, 99, 122, 0.08);
+      }
+      .input-wrap input:focus + i,
+      .input-wrap input:focus ~ i {
+        color: var(--rose);
+      }
+      .input-wrap .toggle-pw {
+        position: absolute;
+        right: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        cursor: pointer;
+        pointer-events: all;
+        left: auto;
+        transition: color 0.2s;
+      }
+      .input-wrap .toggle-pw:hover {
+        color: var(--rose);
+      }
+
+      .form-row-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.75rem;
+      }
+
+      /* Submit button */
+      .auth-submit-btn {
+        width: 100%;
+        padding: 0.85rem;
+        background: linear-gradient(135deg, var(--rose), var(--rose-dark));
+        color: var(--white);
+        border: none;
+        border-radius: var(--radius-sm);
+        font-family: "DM Sans", sans-serif;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.25s ease;
+        margin-top: 0.3rem;
+        letter-spacing: 0.3px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+      }
+      .auth-submit-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(232, 99, 122, 0.35);
+      }
+      .auth-submit-btn:active {
+        transform: translateY(0);
+      }
+      .auth-submit-btn:disabled {
+        opacity: 0.7;
+        cursor: not-allowed;
+        transform: none;
+        box-shadow: none;
+      }
+
+      /* Divider */
+      .divider {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        color: var(--text-muted);
+        font-size: 0.8rem;
+        margin: 0.3rem 0;
+      }
+      .divider::before,
+      .divider::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: var(--sky-deep);
+      }
+
+      /* Google btn */
+      .google-btn {
+        width: 100%;
+        padding: 0.75rem;
+        background: var(--white);
+        border: 2px solid var(--sky-deep);
+        border-radius: var(--radius-sm);
+        font-family: "DM Sans", sans-serif;
+        font-size: 0.95rem;
+        font-weight: 500;
+        color: var(--text);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.6rem;
+        transition: all 0.25s;
+      }
+      .google-btn:hover {
+        border-color: var(--rose-dark);
+        background: var(--rose-light);
+      }
+
+      /* Messages */
+      .auth-msg {
+        padding: 0.7rem 1rem;
+        border-radius: var(--radius-sm);
+        font-size: 0.88rem;
+        font-weight: 500;
+        display: none;
+        align-items: flex-start;
+        gap: 0.5rem;
+        line-height: 1.4;
+      }
+      .auth-msg.show {
+        display: flex;
+      }
+      .auth-msg.error {
+        background: #fff0f2;
+        color: #c0192e;
+        border: 1px solid #ffd0d8;
+      }
+      .auth-msg.success {
+        background: #f0fff4;
+        color: #1a7c3e;
+        border: 1px solid #c3efd1;
+      }
+
+      /* Forgot password */
+      .forgot-link {
+        text-align: right;
+        margin-top: -0.3rem;
+      }
+      .forgot-link a {
+        font-size: 0.82rem;
+        color: var(--rose);
+        text-decoration: none;
+        transition: color 0.2s;
+      }
+      .forgot-link a:hover {
+        color: var(--rose-dark);
+        text-decoration: underline;
+      }
+
+      /* Switch link */
+      .switch-link {
+        text-align: center;
+        font-size: 0.88rem;
+        color: var(--text-muted);
+        margin-top: 0.5rem;
+      }
+      .switch-link a {
+        color: var(--rose);
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      .switch-link a:hover {
+        text-decoration: underline;
+      }
+
+      /* Password strength */
+      .pw-strength {
+        margin-top: 0.35rem;
+        display: none;
+      }
+      .pw-strength.show {
+        display: block;
+      }
+      .strength-bar {
+        height: 4px;
+        border-radius: 2px;
+        background: var(--sky-deep);
+        overflow: hidden;
+        margin-bottom: 0.25rem;
+      }
+      .strength-fill {
+        height: 100%;
+        border-radius: 2px;
+        transition: width 0.3s, background 0.3s;
+        width: 0%;
+      }
+      .strength-text {
+        font-size: 0.75rem;
+        color: var(--text-muted);
+      }
+
+      /* Spinner */
+      .spinner {
+        width: 18px;
+        height: 18px;
+        border: 2px solid rgba(255, 255, 255, 0.4);
+        border-top-color: white;
+        border-radius: 50%;
+        animation: spin 0.7s linear infinite;
+        display: none;
+      }
+      .auth-submit-btn.loading .spinner {
+        display: block;
+      }
+      .auth-submit-btn.loading .btn-text {
+        display: none;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* Back to shop link */
+      .back-link {
+        position: absolute;
+        top: 1.5rem;
+        left: 1.5rem;
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        transition: color 0.2s;
+      }
+      .back-link:hover {
+        color: var(--rose);
+      }
+
+      /* Responsive */
+      @media (max-width: 900px) {
+        .left-panel {
+          display: none;
+        }
+        .right-panel {
+          width: 100%;
+          padding: 2rem 1.5rem;
+          box-shadow: none;
+        }
+      }
+      @media (max-width: 480px) {
+        .right-panel {
+          padding: 1.5rem 1rem;
+        }
+        .form-row-2 {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* field validation ring */
+      .input-wrap input.valid {
+        border-color: var(--mint);
+      }
+      .input-wrap input.invalid {
+        border-color: #e8637a;
+      }
+
+      /* floating petals bg */
+      .petal {
+        position: fixed;
+        font-size: 1.2rem;
+        opacity: 0.5;
+        animation: petalFall linear infinite;
+        pointer-events: none;
+        -webkit-user-select: none;
+        user-select: none;
+      }
+      @keyframes petalFall {
+        0% {
+          transform: translateY(-40px) rotate(0deg);
+          opacity: 0.6;
+        }
+        100% {
+          transform: translateY(110vh) rotate(360deg);
+          opacity: 0;
+        }
+      }
+      #registerHeading {
+        display: none;
+      }
+      .required {
+        color: var(--rose);
+      }
+      #loginToast {
+        position: fixed;
+        bottom: 2rem;
+        left: 50%;
+        transform: translateX(-50%) translateY(80px);
+        background: #2c2c3a;
+        color: white;
+        padding: 0.75rem 1.5rem;
+        border-radius: 50px;
+        font-size: 0.9rem;
+        z-index: 9999;
+        transition: transform 0.3s ease, opacity 0.3s ease;
+        opacity: 0;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+        font-family: "DM Sans", sans-serif;
+        max-width: 90%;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- floating petals -->
+    <script>
+      const petalEmojis = ["🌸", "🌺", "🌹", "🌼", "🌷"];
+      for (let i = 0; i < 12; i++) {
+        const p = document.createElement("div");
+        p.className = "petal";
+        p.textContent =
+          petalEmojis[Math.floor(Math.random() * petalEmojis.length)];
+        p.style.left = Math.random() * 100 + "vw";
+        p.style.animationDuration = 6 + Math.random() * 10 + "s";
+        p.style.animationDelay = Math.random() * 10 + "s";
+        p.style.fontSize = 0.8 + Math.random() * 1 + "rem";
+        document.body.appendChild(p);
+      }
+    </script>
+
+    <!-- LEFT PANEL -->
+    <div class="left-panel">
+      <div class="brand-area">
+        <span class="brand-logo">🌸 Blooma</span>
+        <span class="brand-tagline"
+          >Fresh • Handpicked • Same-Day Delivery</span
+        >
+      </div>
+      <div class="flowers-display">
+        <div class="flower-frame"><img src="rose.jpg" alt="Rose" /></div>
+        <div class="flower-frame">
+          <img src="cherry.jpg" alt="Cherry Blossom" />
+        </div>
+        <div class="flower-frame"><img src="daisy.jpg" alt="Daisy" /></div>
+        <div class="flower-frame"><img src="tulip.jpg" alt="Tulip" /></div>
+      </div>
+      <div class="left-caption">
+        <h2>Every Bloom Tells a Story</h2>
+        <p>Join Blooma and bring joy<br />to every doorstep.</p>
+      </div>
+    </div>
+
+    <!-- RIGHT PANEL -->
+    <div class="right-panel">
+      <a href="index.html" class="back-link"
+        ><i class="fas fa-arrow-left"></i> Back to Shop</a
+      >
+
+      <div class="auth-box">
+        <!-- Tabs -->
+        <div class="auth-tabs">
+          <button
+            class="auth-tab active"
+            id="loginTab"
+            onclick="switchTab('login')"
+          >
+            Sign In
+          </button>
+          <button
+            class="auth-tab"
+            id="registerTab"
+            onclick="switchTab('register')"
+          >
+            Create Account
+          </button>
+        </div>
+
+        <!-- Message -->
+        <div class="auth-msg" id="authMsg"></div>
+
+        <!-- LOGIN FORM -->
+        <div class="auth-heading" id="loginHeading">
+          <h1>Welcome back 👋</h1>
+          <p>Sign in to your Blooma account</p>
+        </div>
+        <form
+          class="auth-form active"
+          id="loginForm"
+          autocomplete="on"
+          onsubmit="handleLogin(event)"
+        >
+          <div class="form-group">
+            <label>Username or Email</label>
+            <div class="input-wrap">
+              <i class="fas fa-user"></i>
+              <input
+                type="text"
+                id="loginIdentifier"
+                name="identifier"
+                placeholder="yourname or email@example.com"
+                required
+                autocomplete="username"
+              />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <div class="input-wrap">
+              <i class="fas fa-lock"></i>
+              <input
+                type="password"
+                id="loginPassword"
+                name="password"
+                placeholder="Your password"
+                required
+                autocomplete="current-password"
+              />
+              <i
+                class="fas fa-eye toggle-pw"
+                onclick="togglePw('loginPassword', this)"
+              ></i>
+            </div>
+          </div>
+          <div class="forgot-link">
+            <a href="#" onclick="showForgotInfo(event)">Forgot password?</a>
+          </div>
+          <button type="submit" class="auth-submit-btn" id="loginBtn">
+            <span class="btn-text"
+              ><i class="fas fa-sign-in-alt"></i> Sign In</span
+            >
+            <div class="spinner"></div>
+          </button>
+          <div class="divider">or</div>
+          <button
+            type="button"
+            class="google-btn"
+            onclick="showToast('Google sign-in coming soon!', 'info')"
+          >
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+              <path
+                d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.875 2.684-6.615z"
+                fill="#4285F4"
+              />
+              <path
+                d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 009 18z"
+                fill="#34A853"
+              />
+              <path
+                d="M3.964 10.71A5.41 5.41 0 013.682 9c0-.593.102-1.17.282-1.71V4.958H.957A8.996 8.996 0 000 9c0 1.452.348 2.827.957 4.042l3.007-2.332z"
+                fill="#FBBC05"
+              />
+              <path
+                d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 00.957 4.958L3.964 6.29C4.672 4.163 6.656 3.58 9 3.58z"
+                fill="#EA4335"
+              />
+            </svg>
+            Continue with Google
+          </button>
+          <p class="switch-link">
+            Don't have an account?
+            <a onclick="switchTab('register')">Create one</a>
+          </p>
+        </form>
+
+        <!-- REGISTER FORM -->
+        <div class="auth-heading" id="registerHeading">
+          <h1>Join Blooma 🌸</h1>
+          <p>Create your free account today</p>
+        </div>
+        <form
+          class="auth-form"
+          id="registerForm"
+          autocomplete="on"
+          onsubmit="handleRegister(event)"
+        >
+          <div class="form-row-2">
+            <div class="form-group">
+              <label>Full Name</label>
+              <div class="input-wrap">
+                <i class="fas fa-id-card"></i>
+                <input
+                  type="text"
+                  id="regFullName"
+                  name="full_name"
+                  placeholder="Priya Sharma"
+                  autocomplete="name"
+                />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Phone</label>
+              <div class="input-wrap">
+                <i class="fas fa-phone"></i>
+                <input
+                  type="tel"
+                  id="regPhone"
+                  name="phone"
+                  placeholder="9876543210"
+                  autocomplete="tel"
+                />
+              </div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Username <span class="required">*</span></label>
+            <div class="input-wrap">
+              <i class="fas fa-at"></i>
+              <input
+                type="text"
+                id="regUsername"
+                name="username"
+                placeholder="unique_username"
+                required
+                autocomplete="username"
+                oninput="validateUsername(this)"
+              />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email Address <span class="required">*</span></label>
+            <div class="input-wrap">
+              <i class="fas fa-envelope"></i>
+              <input
+                type="email"
+                id="regEmail"
+                name="email"
+                placeholder="you@example.com"
+                required
+                autocomplete="email"
+                oninput="validateEmail(this)"
+              />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Password <span class="required">*</span></label>
+            <div class="input-wrap">
+              <i class="fas fa-lock"></i>
+              <input
+                type="password"
+                id="regPassword"
+                name="password"
+                placeholder="Min. 6 characters"
+                required
+                autocomplete="new-password"
+                oninput="checkStrength(this)"
+              />
+              <i
+                class="fas fa-eye toggle-pw"
+                onclick="togglePw('regPassword', this)"
+              ></i>
+            </div>
+            <div class="pw-strength" id="pwStrength">
+              <div class="strength-bar">
+                <div class="strength-fill" id="strengthFill"></div>
+              </div>
+              <div class="strength-text" id="strengthText"></div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Confirm Password <span class="required">*</span></label>
+            <div class="input-wrap">
+              <i class="fas fa-lock"></i>
+              <input
+                type="password"
+                id="regConfirm"
+                name="confirm"
+                placeholder="Repeat your password"
+                required
+                autocomplete="new-password"
+                oninput="validateConfirm(this)"
+              />
+              <i
+                class="fas fa-eye toggle-pw"
+                onclick="togglePw('regConfirm', this)"
+              ></i>
+            </div>
+          </div>
+          <button type="submit" class="auth-submit-btn" id="registerBtn">
+            <span class="btn-text"
+              ><i class="fas fa-user-plus"></i> Create Account</span
+            >
+            <div class="spinner"></div>
+          </button>
+          <p class="switch-link">
+            Already have an account? <a onclick="switchTab('login')">Sign In</a>
+          </p>
+        </form>
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="loginToast"></div>
+
+    <script>
+      // ── Tab switch ──
+      function switchTab(tab) {
+        clearMsg();
+        document
+          .getElementById("loginTab")
+          .classList.toggle("active", tab === "login");
+        document
+          .getElementById("registerTab")
+          .classList.toggle("active", tab === "register");
+        document
+          .getElementById("loginForm")
+          .classList.toggle("active", tab === "login");
+        document
+          .getElementById("registerForm")
+          .classList.toggle("active", tab === "register");
+        document.getElementById("loginHeading").style.display =
+          tab === "login" ? "block" : "none";
+        document.getElementById("registerHeading").style.display =
+          tab === "register" ? "block" : "none";
+      }
+
+      // ── Show message ──
+      function showMsg(text, type = "error") {
+        const el = document.getElementById("authMsg");
+        el.className = "auth-msg " + type + " show";
+        el.innerHTML = `<i class="fas fa-${
+          type === "error" ? "exclamation-circle" : "check-circle"
+        }"></i> ${text}`;
+      }
+      function clearMsg() {
+        const el = document.getElementById("authMsg");
+        el.className = "auth-msg";
+        el.innerHTML = "";
+      }
+
+      // ── Toast ──
+      let toastTimer;
+      function showToast(msg) {
+        const t = document.getElementById("loginToast");
+        t.textContent = msg;
+        t.style.transform = "translateX(-50%) translateY(0)";
+        t.style.opacity = "1";
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          t.style.transform = "translateX(-50%) translateY(80px)";
+          t.style.opacity = "0";
+        }, 3000);
+      }
+
+      // ── Toggle password ──
+      function togglePw(inputId, icon) {
+        const input = document.getElementById(inputId);
+        if (input.type === "password") {
+          input.type = "text";
+          icon.className = "fas fa-eye-slash toggle-pw";
+        } else {
+          input.type = "password";
+          icon.className = "fas fa-eye toggle-pw";
+        }
+      }
+
+      // ── Live validations ──
+      function validateUsername(input) {
+        const val = input.value.trim();
+        if (val.length === 0) {
+          input.classList.remove("valid", "invalid");
+          return;
+        }
+        const ok = val.length >= 3 && /^[a-zA-Z0-9_]+$/.test(val);
+        input.classList.toggle("valid", ok);
+        input.classList.toggle("invalid", !ok);
+      }
+      function validateEmail(input) {
+        const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value.trim());
+        input.classList.toggle("valid", ok && input.value.length > 0);
+        input.classList.toggle("invalid", !ok && input.value.length > 0);
+      }
+      function validateConfirm(input) {
+        const pw = document.getElementById("regPassword").value;
+        const ok = input.value === pw && input.value.length > 0;
+        input.classList.toggle("valid", ok);
+        input.classList.toggle("invalid", !ok && input.value.length > 0);
+      }
+      function checkStrength(input) {
+        const pw = input.value;
+        const el = document.getElementById("pwStrength");
+        const fill = document.getElementById("strengthFill");
+        const text = document.getElementById("strengthText");
+        if (!pw) {
+          el.classList.remove("show");
+          return;
+        }
+        el.classList.add("show");
+
+        let score = 0;
+        if (pw.length >= 6) score++;
+        if (pw.length >= 10) score++;
+        if (/[A-Z]/.test(pw)) score++;
+        if (/[0-9]/.test(pw)) score++;
+        if (/[^a-zA-Z0-9]/.test(pw)) score++;
+
+        const levels = [
+          { pct: "20%", color: "#e8637a", label: "Too weak" },
+          { pct: "40%", color: "#f2a050", label: "Weak" },
+          { pct: "60%", color: "#f2c063", label: "Fair" },
+          { pct: "80%", color: "#a8d8b0", label: "Good" },
+          { pct: "100%", color: "#4caf50", label: "Strong 💪" },
+        ];
+        const lvl = levels[Math.min(score - 1, 4)] || levels[0];
+        fill.style.width = lvl.pct;
+        fill.style.background = lvl.color;
+        text.textContent = lvl.label;
+        text.style.color = lvl.color;
+      }
+
+      // ── Set button loading ──
+      function setLoading(btnId, loading) {
+        const btn = document.getElementById(btnId);
+        btn.classList.toggle("loading", loading);
+        btn.disabled = loading;
+      }
+
+      // ── LOGIN ──
+      async function handleLogin(e) {
+        e.preventDefault();
+        clearMsg();
+        const identifier = document
+          .getElementById("loginIdentifier")
+          .value.trim();
+        const password = document.getElementById("loginPassword").value;
+        if (!identifier || !password) {
+          showMsg("Please fill in all fields.");
+          return;
+        }
+        setLoading("loginBtn", true);
+        try {
+          const res = await fetch("auth.php", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ action: "login", identifier, password }),
+          });
+          const data = await res.json();
+          if (data.success) {
+            // Save user to localStorage for frontend use
+            localStorage.setItem("shop_user", JSON.stringify(data.user));
+            showMsg(data.message, "success");
+            setTimeout(() => {
+              window.location.href = "index.html";
+            }, 1200);
+          } else {
+            showMsg(data.message || "Login failed.");
+          }
+        } catch (err) {
+          // Demo mode fallback (when PHP not available)
+          const stored = getStoredUsers();
+          const user = stored.find(
+            (u) =>
+              (u.username === identifier || u.email === identifier) &&
+              u.password === password
+          );
+          if (user) {
+            localStorage.setItem(
+              "shop_user",
+              JSON.stringify({
+                id: user.id,
+                username: user.username,
+                email: user.email,
+                full_name: user.full_name || "",
+              })
+            );
+            showMsg("Welcome back, " + user.username + "! 🌸", "success");
+            setTimeout(() => {
+              window.location.href = "index.html";
+            }, 1200);
+          } else {
+            showMsg(
+              "Invalid credentials. (Demo mode: check your registered users)"
+            );
+          }
+        } finally {
+          setLoading("loginBtn", false);
+        }
+      }
+
+      // ── REGISTER ──
+      async function handleRegister(e) {
+        e.preventDefault();
+        clearMsg();
+        const username = document.getElementById("regUsername").value.trim();
+        const email = document.getElementById("regEmail").value.trim();
+        const password = document.getElementById("regPassword").value;
+        const confirm = document.getElementById("regConfirm").value;
+        const full_name = document.getElementById("regFullName").value.trim();
+        const phone = document.getElementById("regPhone").value.trim();
+
+        if (!username || !email || !password) {
+          showMsg("Username, email and password are required.");
+          return;
+        }
+        if (username.length < 3) {
+          showMsg("Username must be at least 3 characters.");
+          return;
+        }
+        if (!/^[a-zA-Z0-9_]+$/.test(username)) {
+          showMsg(
+            "Username can only contain letters, numbers and underscores."
+          );
+          return;
+        }
+        if (password.length < 6) {
+          showMsg("Password must be at least 6 characters.");
+          return;
+        }
+        if (password !== confirm) {
+          showMsg("Passwords do not match.");
+          return;
+        }
+
+        setLoading("registerBtn", true);
+        try {
+          const res = await fetch("auth.php", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              action: "register",
+              username,
+              email,
+              password,
+              full_name,
+              phone,
+            }),
+          });
+          const data = await res.json();
+          if (data.success) {
+            localStorage.setItem("shop_user", JSON.stringify(data.user));
+            showMsg(data.message, "success");
+            setTimeout(() => {
+              window.location.href = "index.html";
+            }, 1200);
+          } else {
+            showMsg(data.message || "Registration failed.");
+          }
+        } catch (err) {
+          // Demo mode — store in localStorage
+          const stored = getStoredUsers();
+          if (
+            stored.find(
+              (u) => u.username.toLowerCase() === username.toLowerCase()
+            )
+          ) {
+            showMsg(
+              'Username "' +
+                username +
+                '" is already taken. Please choose another.'
+            );
+            setLoading("registerBtn", false);
+            return;
+          }
+          if (
+            stored.find((u) => u.email.toLowerCase() === email.toLowerCase())
+          ) {
+            showMsg(
+              "An account with this email already exists. Please login instead."
+            );
+            setLoading("registerBtn", false);
+            return;
+          }
+          const newUser = {
+            id: Date.now(),
+            username,
+            email,
+            password,
+            full_name,
+            phone,
+          };
+          stored.push(newUser);
+          localStorage.setItem("shop_users_db", JSON.stringify(stored));
+          localStorage.setItem(
+            "shop_user",
+            JSON.stringify({ id: newUser.id, username, email, full_name })
+          );
+          showMsg(
+            "Welcome to Blooma, " + username + "! 🌸 (Demo mode)",
+            "success"
+          );
+          setTimeout(() => {
+            window.location.href = "index.html";
+          }, 1200);
+        } finally {
+          setLoading("registerBtn", false);
+        }
+      }
+
+      // ── Demo storage helpers ──
+      function getStoredUsers() {
+        try {
+          return JSON.parse(localStorage.getItem("shop_users_db") || "[]");
+        } catch {
+          return [];
+        }
+      }
+
+      // ── Forgot password info ──
+      function showForgotInfo(e) {
+        e.preventDefault();
+        showMsg(
+          "To reset your password, please contact us at hello@bloomaflowers.in",
+          "success"
+        );
+      }
+
+      // ── Check if already logged in ──
+      (function () {
+        const user = localStorage.getItem("shop_user");
+        if (user) {
+          try {
+            const u = JSON.parse(user);
+            if (u && u.username) {
+              // optionally redirect
+              // window.location.href = 'index.html';
+            }
+          } catch {}
+        }
+      })();
+    </script>
+  </body>
+</html>
